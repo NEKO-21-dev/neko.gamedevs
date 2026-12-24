@@ -2,6 +2,10 @@
 
 A game two friends are building together with Claude Code.
 
+**Play it:** https://neko-21-dev.github.io/neko.gamedevs/
+
+After a change is uploaded, wait a minute or two and refresh the page.
+
 ## Set up once, on each computer
 
 1. Accept the GitHub invite to this repo.

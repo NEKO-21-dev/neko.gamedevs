@@ -19,6 +19,21 @@ time the message arrived and lists changes that are not on this computer yet.
 If a push is rejected, the other person pushed first: pull again, apply the
 rules below, then push.
 
+## The game
+
+Play link: https://neko-21-dev.github.io/neko.gamedevs/ (GitHub Pages, from `main`).
+Every push to `main` updates it in a minute or two. After pushing, give the user
+this link and tell them to wait a moment and refresh.
+
+- It is a plain browser game with no build step: `index.html` loads `map.js`
+  (the map, one letter per square), then `game.js` (movement and drawing).
+  List any new script in `index.html`.
+- One person plays on a phone, so everything must work with touch and on a small
+  screen as well as with a keyboard.
+- If you are not on `main` (phone sessions often use their own branch), the play
+  link will not change until the work is merged into `main`. Tell the user so,
+  and merge it when they say yes.
+
 ## When the two people want different things
 
 The request that was **sent last wins**. Example: one person asks for a blue
