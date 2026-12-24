@@ -2,9 +2,8 @@
 
 A game two friends are building together with Claude Code.
 
-**Play it:** https://neko-21-dev.github.io/neko.gamedevs/
-
-After a change is uploaded, wait a minute or two and refresh the page.
+**Play it:** open `project.godot` in [Godot 4.8](https://godotengine.org/download)
+and press F5. Walk with A and D or the arrow keys, and jump with Space.
 
 ## Set up once, on each computer
 

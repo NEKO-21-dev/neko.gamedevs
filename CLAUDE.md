@@ -21,20 +21,25 @@ rules below, then push.
 
 ## The game
 
-Play link: https://neko-21-dev.github.io/neko.gamedevs/ (GitHub Pages, from `main`).
-Every push to `main` updates it in a minute or two. After pushing, give the user
-this link and tell them to wait a moment and refresh.
+A 2.5D side-on shooter for Android: 3D graphics, but everyone moves only left,
+right, up and down. Up to a few friends play over the same Wi-Fi or hotspot, with
+one phone hosting and no online server. The idea comes from Mini Militia, but the
+name, characters, maps, art and sounds must be our own.
 
-- The first maps were removed for a fresh start. `index.html` is only a
-  placeholder until the new game begins. Do not bring the old maps back unless
-  asked.
-- Make it a plain browser game with no build step, so the play link keeps working.
-  Load scripts with a changing `?t=` value, so a refresh shows the newest version.
-- One person plays on a phone, so everything must work with touch and on a small
-  screen as well as with a keyboard.
-- If you are not on `main` (phone sessions often use their own branch), the play
-  link will not change until the work is merged into `main`. Tell the user so,
+- Made with Godot 4.8 (the standard version, GDScript). Open `project.godot`.
+- `player/` is the character (`player.tscn`, `player.gd`) and `world/main.tscn` is
+  the map. Everything stays at z = 0.
+- Keep the Compatibility renderer and simple shapes: it must run well on phones
+  and on a computer with little memory.
+- Write game code so it can work with several players. Do not assume there is
+  only one.
+- Commit the `.uid` and `.import` files. Never commit `.godot/` or signing keys.
+- If Godot is not available (phone sessions), say the change is untested.
+- If you are not on `main` (phone sessions often use their own branch), the other
+  person will not get the work until it is merged into `main`. Tell the user so,
   and merge it when they say yes.
+- The first browser maps were removed. Do not bring them back unless asked.
+  https://neko-21-dev.github.io/neko.gamedevs/ shows only a placeholder for now.
 
 ## When the two people want different things
 

@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.36, 0.62, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(0.5, 0.48, 0.55, 1)
+roughness = 0.8
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.3, 0.55, 0.85, 1)
+sky_horizon_color = Color(0.75, 0.86, 0.94, 1)
+ground_bottom_color = Color(0.3, 0.42, 0.5, 1)
+ground_horizon_color = Color(0.75, 0.86, 0.94, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.8, 0.95, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="BoxMesh" id="ground_mesh"]
+material = SubResource("grass")
+size = Vector3(40, 1, 6)
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(40, 1, 6)
+
+[sub_resource type="BoxMesh" id="ledge_mesh"]
+material = SubResource("stone")
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="ledge_shape"]
+size = Vector3(4, 0.5, 3)
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.35, 0.49, 0, 0.81, 0.58, -0.6, -0.47, 0.65, 0, 8, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="LedgeLow" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LedgeLow"]
+mesh = SubResource("ledge_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="LedgeLow"]
+shape = SubResource("ledge_shape")
+
+[node name="LedgeHigh" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LedgeHigh"]
+mesh = SubResource("ledge_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="LedgeHigh"]
+shape = SubResource("ledge_shape")
+
+[node name="LedgeLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LedgeLeft"]
+mesh = SubResource("ledge_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="LedgeLeft"]
+shape = SubResource("ledge_shape")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Camera" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 0.9848, 0.1736, 0, -0.1736, 0.9848, 0, 2.6, 7.5)
+fov = 50.0
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Screen"]
+offset_left = 24.0
+offset_top = 20.0
+theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+text = "Walk: A and D, or the arrow keys.  Jump: Space"
