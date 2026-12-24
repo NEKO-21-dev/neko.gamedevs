@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>neko.gamedevs - sample map</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1b2430; }
+  canvas { width: min(96vw, 144vh); image-rendering: pixelated; }
+</style>
+<canvas id="map" role="img" aria-label="Sample map: a grassy island with trees, a pond, a path and a house"></canvas>
+<script>
+// Edit the letters to change the map. Every row must be the same length.
+const MAP = [
+  "~~~~~~~~~~~~~~~~",
+  "~~....TT.....~~~",
+  "~..TT......T..~~",
+  "~..T...H......~~",
+  "~......#...~~..~",
+  "~..#####..~~~..~",
+  "~..#.......~...~",
+  "~~.#..T......T~~",
+  "~~~#....TT..~~~~",
+  "~~~~~~~~~~~~~~~~",
+];
+const COLORS = {
+  "~": "#3b82c4", // water
+  ".": "#6abe5b", // grass
+  "T": "#2f7d3b", // tree
+  "#": "#d9b779", // path
+  "H": "#b5483a", // house
+};
+const TILE = 32;
+const canvas = document.getElementById("map");
+canvas.width = MAP[0].length * TILE;
+canvas.height = MAP.length * TILE;
+const ctx = canvas.getContext("2d");
+MAP.forEach((row, y) => {
+  console.assert(row.length === MAP[0].length, `Map row ${y} has the wrong length`);
+  [...row].forEach((tile, x) => {
+    console.assert(tile in COLORS, `Unknown tile "${tile}" at ${x},${y}`);
+    ctx.fillStyle = COLORS[tile];
+    ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
+  });
+});
+</script>
+</html>
