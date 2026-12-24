@@ -14,14 +14,27 @@
     font: 15px/1.3 system-ui, sans-serif; text-align: center; pointer-events: none;
     width: max-content; max-width: calc(100vw - 56px);
   }
+  #news-button, #news {
+    position: fixed; left: calc(12px + env(safe-area-inset-left)); border-radius: 10px;
+    background: rgba(0, 0, 0, .75); color: #fff; font: 15px/1.35 system-ui, sans-serif;
+  }
+  #news-button { bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 44px; padding: 0 16px; border: 0; cursor: pointer; }
+  #news {
+    bottom: calc(66px + env(safe-area-inset-bottom)); box-sizing: border-box; padding: 4px 16px 12px;
+    width: min(340px, calc(100vw - 24px)); max-height: 50dvh; overflow-y: auto; overflow-wrap: anywhere;
+  }
+  #news p { margin: 10px 0 0; }
+  #news .who { margin-top: 2px; font-size: 13px; color: #c9c4ce; }
 </style>
 </head>
 <body>
 <canvas id="game" aria-label="Game map"></canvas>
 <div id="hint">Walk with the arrow keys or WASD. On a phone, drag anywhere.</div>
+<div id="news" hidden></div>
+<button id="news-button" type="button" aria-expanded="false" aria-controls="news">What's new</button>
 <script>
   // Load the game files fresh each time, so a refresh always shows the newest version.
-  for (const file of ['map.js', 'game.js']) {
+  for (const file of ['map.js', 'game.js', 'changes.js']) {
     const s = document.createElement('script');
     s.src = file + '?t=' + Date.now();
     s.async = false; // keep the order: the map first, then the game

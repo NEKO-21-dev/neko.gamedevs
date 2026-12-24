@@ -26,7 +26,10 @@ Every push to `main` updates it in a minute or two. After pushing, give the user
 this link and tell them to wait a moment and refresh.
 
 - It is a plain browser game with no build step: `index.html` loads `map.js`
-  (the map, one letter per square), then `game.js` (movement and drawing).
+  (the map, one letter per square), `game.js` (movement and drawing), then
+  `changes.js`.
+- The What's new button (`changes.js`) shows the first line of each commit to
+  players, so write that line in plain words, such as "Add a river".
   List any new script in `index.html`.
 - One person plays on a phone, so everything must work with touch and on a small
   screen as well as with a keyboard.
