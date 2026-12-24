@@ -106,6 +106,13 @@ function draw() {
       ctx.fillRect(x + TILE * 0.42, y + TILE * 0.55, TILE * 0.16, TILE * 0.4);
       ctx.fillStyle = '#2f6b35';
       ctx.beginPath(); ctx.arc(x + TILE / 2, y + TILE * 0.4, TILE * 0.36, 0, Math.PI * 2); ctx.fill();
+    } else if (square === 'H') {
+      ctx.fillStyle = '#f0dfc0';
+      ctx.fillRect(x + TILE * 0.15, y + TILE * 0.45, TILE * 0.7, TILE * 0.5);
+      ctx.fillStyle = '#6b4a2f';
+      ctx.fillRect(x + TILE * 0.42, y + TILE * 0.65, TILE * 0.16, TILE * 0.3);
+      ctx.fillStyle = '#b5483a';
+      ctx.beginPath(); ctx.moveTo(x + TILE * 0.05, y + TILE * 0.48); ctx.lineTo(x + TILE / 2, y + TILE * 0.08); ctx.lineTo(x + TILE * 0.95, y + TILE * 0.48); ctx.fill();
     }
   }));
 
